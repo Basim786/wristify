@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wristify - Luxury Watches</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0d0d0d;color:#fff}
+
+/* HEADER */
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 30px;background:#111;position:sticky;top:0;z-index:1000
+}
+
+.logo{font-size:28px;font-weight:600;color:gold}
+
+/* TRUST */
+.trust{
+display:flex;justify-content:center;gap:20px;
+background:#000;padding:10px;font-size:14px;color:#ccc;
+border-bottom:1px solid gold;
+}
+
+/* HERO */
+.hero{
+height:60vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+background:linear-gradient(black,#111);
+}
+
+.hero h1{color:gold}
+
+/* PRODUCTS */
+.products{padding:40px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+
+/* CARD */
+.card{
+background:#1a1a1a;border-radius:12px;overflow:hidden;
+transition:0.4s;position:relative
+}
+.card:hover{transform:scale(1.05);box-shadow:0 0 20px gold}
+.badge{
+position:absolute;top:10px;left:10px;
+background:gold;color:black;padding:5px 10px;
+border-radius:5px;font-size:12px
+}
+.card img{width:100%;height:230px;object-fit:cover}
+.price{color:gold;margin:8px 0}
+.card button{margin-bottom:10px}
+
+/* CART */
+.cart{background:gold;color:black;padding:6px 12px;border-radius:5px;cursor:pointer}
+
+/* REVIEWS */
+.reviews{
+padding:40px;text-align:center;background:#111
+}
+.review{
+margin:10px 0;color:#ccc
+}
+
+/* CONTACT */
+.contact{
+padding:30px;text-align:center
+}
+.contact a{color:gold;display:block;margin:5px 0}
+
+/* BUTTON */
+.btn{
+background:gold;color:black;padding:10px;border:none;border-radius:5px;cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<div class="trust">
+<span>💰 Cash on Delivery</span>
+<span>🚚 3-5 Day Delivery</span>
+<span>🔒 100% Safe</span>
+</div>
+
+<header>
+<div class="logo">Wristify</div>
+<div>
+<input type="text" placeholder="Search..." onkeyup="searchProducts(this.value)">
+<span class="cart" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</span>
+</div>
+</header>
+
+<section class="hero">
+<h1>Looks Expensive. Costs Less.</h1>
+<p>Premium Watches Under 3000 PKR</p>
+</section>
+
+<section class="products">
+<h2>Trending Watches 🔥</h2>
+<div class="grid" id="productList"></div>
+</section>
+
+<!-- ⭐ REVIEWS -->
+<section class="reviews">
+<h2>Customer Reviews ⭐</h2>
+<p class="review">"Amazing quality for this price!"</p>
+<p class="review">"Looks like 10k watch 😳"</p>
+<p class="review">"Delivery was fast and watch is premium!"</p>
+</section>
+
+<!-- 📞 CONTACT -->
+<section class="contact">
+<h2>Contact Us</h2>
+<a href="https://instagram.com/wristify_watches" target="_blank">📸 Instagram: @wristify_watches</a>
+<a href="mailto:basimali9111@gmail.com">📧 basimali9111@gmail.com</a>
+<a href="https://wa.me/923336424838" target="_blank">💬 WhatsApp: 0333 6424838</a>
+</section>
+
+<script>
+const products=[
+{name:"Gold Royal",price:2999,img:"https://images.unsplash.com/photo-1511389026070-a14ae610a1be",badge:"Best Seller"},
+{name:"Silver Pro",price:2499,img:"https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3",badge:"Hot"},
+{name:"Black Luxury",price:2799,img:"https://images.unsplash.com/photo-1508057198894-247b23fe5ade",badge:"Trending"},
+{name:"Ocean Blue",price:2699,img:"https://images.unsplash.com/photo-1518544889281-1f4d0c3f8a49",badge:"New"},
+{name:"Leather Classic",price:2199,img:"https://images.unsplash.com/photo-1603791440384-56cd371ee9a7",badge:"Budget"}
+];
+
+let cart=[];
+
+function displayProducts(list){
+const container=document.getElementById('productList');
+container.innerHTML="";
+list.forEach((p,i)=>{
+container.innerHTML+=`
+<div class='card'>
+<span class='badge'>${p.badge}</span>
+<img src='${p.img}'>
+<h3>${p.name}</h3>
+<p class='price'>Rs ${p.price}</p>
+<button class='btn' onclick='addToCart(${i})'>Add</button>
+</div>`;
+});
+}
+
+function addToCart(index){
+cart.push(products[index]);
+document.getElementById('cartCount').innerText=cart.length;
+}
+
+function searchProducts(q){
+displayProducts(products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())));
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
